@@ -1,0 +1,319 @@
+body {
+    display: flex;
+    margin: 0;
+    flex-direction: column;
+    justify-content: center;
+    color: white;
+    background-color: rgb(25, 25, 25);
+    font-family: 'Nunito Sans';
+    gap: 20px;
+    align-items: center;
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.header {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    gap: 30px;
+}
+
+form {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+
+}
+
+input[type="file"], input[type="submit"] {
+    background-color: rgb(36, 36, 36);
+    padding: 20px;
+    font-size: 1.1rem;
+    border-radius: 5px;
+    font-family: 'Nunito Sans';
+    width: 50%;
+    gap: 10px;
+    transition-duration: 500ms;
+}
+
+input[type="submit"] {
+    width: 10%;
+    background-color: rgb(0, 132, 255);
+    border-style: none;
+    color: white;
+    transition-duration: 500ms;
+    border-style: solid;
+    border-width: 0px;
+    border-color: white;
+}
+
+input[type="submit"]:hover {
+    background-color: rgb(0, 32, 62);
+    border-width: 1px;
+}
+
+input[type="file"]::file-selector-button {
+    background-color: rgb(0, 132, 255);
+    border-style: none;
+    color: white;
+    padding: 10px;
+    margin-right: 10px;
+    box-sizing: border-box;
+    border-radius: 5px;
+    transition-duration: 500ms;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background-color: rgb(0, 89, 173);
+}
+
+.highlight-red {
+    font-weight: bold;
+    color: white;
+    background-color: red;
+    padding: 2px 5px;
+    border-radius: 3px;
+}
+
+.highlight-orange {
+    font-weight: bold;
+    color: white;
+    background-color: orange;
+    padding: 2px 5px;
+    border-radius: 3px;
+}
+
+.highlight-green {
+    font-weight: bold;
+    color: white;
+    background-color: green;
+    padding: 2px 5px;
+    border-radius: 3px;
+}
+
+
+.header-opening {
+    font-size: 5vw;
+    font-weight: 700;
+    transition-duration: 500ms;
+}
+
+#particles-js {
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    z-index: -110;
+    opacity: 0.7;
+    transition-duration: 500ms;
+}
+
+.processing-container {
+    width: 100vw;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    position: fixed;
+    z-index: 10;
+    background-color: rgba(31, 31, 31, 0.7);
+    backdrop-filter: blur(5px);
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 70px;
+}
+
+.material-symbols-outlined {
+  font-variation-settings:
+  'FILL' 0,
+  'wght' 200,
+  'GRAD' 0,
+  'opsz' 48
+}
+
+.process-info {
+    font-size: 2rem;
+    text-transform: uppercase;
+}
+.process-icon {
+    scale: 6;
+    animation: rotateForever 5s infinite;
+}
+
+@keyframes rotateForever {
+    0% {
+        transform: rotate(0deg);
+        scale: 6;
+    }
+    50% {
+        scale: 7;
+    }
+    100% {
+        scale: 6;
+        transform: rotate(1080deg);
+    }
+}
+
+@keyframes load {
+    0%{
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(1080deg);
+    }
+}
+
+.navbar {
+    background-color: #33333342;
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.navbar a {
+    float: inline-end;
+    display: block;
+    color: #f2f2f2;
+    text-align: center;
+    padding: 10px 40px;
+    text-decoration: none;
+}
+
+.navbar a:hover {
+    background-color: #ddd;
+    color: black;
+}
+
+.navbar a .material-symbols-outlined {
+    vertical-align: middle;
+    margin-right: 6px;
+    font-size: 20px;
+}
+
+.modal2 {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(3px);
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+  
+  .modal2-content {
+    background: #ffffff;
+    color: #333;
+    border-radius: 15px;
+    padding: 30px 20px;
+    width: 90%;
+    max-width: 450px;
+    margin: 100px auto;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    font-family: 'Nunito Sans', sans-serif;
+  }
+  
+  .modal2-content h2 {
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .modal3 {
+    display: none; /* This hides the modal */
+    position: fixed;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.6);
+}
+
+.modal3-content {
+    background-color: #ffffff;
+    color: #000;
+    margin: 10% auto;
+    padding: 2rem;
+    border-radius: 10px;
+    width: 80%;
+    max-width: 600px;
+    position: relative;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.close-about-btn3 {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+  
+  .setting {
+    margin-bottom: 25px;
+  }
+  
+  .setting label {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    margin-bottom: 5px;
+    font-size: 0.95rem;
+  }
+  
+  .setting input[type="range"] {
+    width: 100%;
+    accent-color: #4f46e5;
+    cursor: pointer;
+  }
+  
+  .value {
+    font-weight: 700;
+    color: #4f46e5;
+  }
+  
+  .modal-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+  }
+  
+  .modal-buttons button {
+    padding: 10px 20px;
+    border: none;
+    background-color: #4f46e5;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+  }
+  
+  .modal-buttons button:hover {
+    background-color: #3730a3;
+  }
+  

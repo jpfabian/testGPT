@@ -1,0 +1,67 @@
+{
+    "questions": [
+        {
+            "type": "Identification",
+            "question": "What is the term for the ability of machine learning algorithms to exhibit intelligent behavior?",
+            "answer": "Intelligence"
+        },
+        {
+            "type": "True or False",
+            "question": "Supervised learning uses unlabeled data.",
+            "answer": "False"
+        },
+        {
+            "type": "Multiple Choice",
+            "question": "Which type of learning involves feedback through rewards or penalties?",
+            "options": {
+                "A": "Supervised Learning",
+                "B": "Unsupervised Learning",
+                "C": "Reinforcement Learning",
+                "D": "Linear Regression"
+            },
+            "answer": "C"
+        },
+        {
+            "type": "Identification",
+            "question": "What type of model splits data based on conditions?",
+            "answer": "Decision"
+        },
+        {
+            "type": "True or False",
+            "question": "Support Vector Machines find the best boundary to classify data.",
+            "answer": "True"
+        },
+        {
+            "type": "Multiple Choice",
+            "question": "Which application involves AI detecting unusual transaction patterns?",
+            "options": {
+                "A": "Healthcare",
+                "B": "Finance",
+                "C": "Entertainment",
+                "D": "Transportation"
+            },
+            "answer": "B"
+        },
+        {
+            "type": "Identification",
+            "question": "What refers to the ability to structure and manage information efficiently?",
+            "answer": "Organizing"
+        },
+        {
+            "type": "True or False",
+            "question": "Data breaches do not pose a risk to user privacy.",
+            "answer": "False"
+        },
+        {
+            "type": "Multiple Choice",
+            "question": "What is the method of grouping similar items based on patterns?",
+            "options": {
+                "A": "Taxonomy",
+                "B": "Clustering",
+                "C": "Indexing",
+                "D": "Categorization"
+            },
+            "answer": "B"
+        }
+    ]
+}

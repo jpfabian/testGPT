@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recitation Roulette</title>
+    <link rel="stylesheet" href="static/style/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"></script>
+</head>
+<body>
+
+    <div id="particles-js"></div> <!-- Neon Particle Background -->
+
+    <!-- Header Section -->
+    <header class="navbar">
+        <div class="logo">
+            <img src="logo.png" alt="Recitation Roulette Logo">
+            <span>AIRecite</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">Customize</a></li>
+                <li><a href="#">New</a></li>
+                <li><a href="#">Save</a></li>
+                <li><a href="#">About Us</a></li>
+                <li>
+                    <a href="#" onclick="toggleFullScreen()">
+                        <i class="fas fa-expand"></i> <!-- Full-Screen Icon -->
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Loading Screen -->
+    <div id="loading">
+        <h2>Loading...</h2>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content" style="display: none;">
+        <div class="container">
+            <!-- Wheel -->
+            <div class="wheel-container">
+                <div class="arrow"></div>
+                <canvas id="wheelCanvas" width="650" height="650"></canvas>
+            </div>
+
+            <!-- QA Section -->
+            <div id="qa-question">
+                <h3>Student: <span id="selectedName"></span></h3>
+                <button onclick="generateQuestion()">Generate Question</button>
+                <div id="questionBox">AI-Generated Question appears here</div>
+                <input type="text" id="answerBox" placeholder="Type your answer...">
+            </div>
+
+            <!-- Name Input -->
+            <div class="name-input">
+                <div class="buttons">
+                    <button id="shuffleBtn">Shuffle</button>
+                    <button id="sortBtn">Sort</button>
+                </div>
+                <textarea id="text" placeholder="Enter names"></textarea>
+                
+            <!-- File Upload Section -->
+                <div class="file-upload">
+                    <input type="file" id="fileInput" accept=".pptx" onclick="preventDefault()">
+                    <button onclick="processFile()">Upload File</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 80 },
+                "size": { "value": 3 },
+                "move": { "speed": 2 }
+            }
+        });
+
+        // Full Screen Toggle
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else if (document.exitFullscreen) {
+                document.exitFullscreen();
+            }
+        }
+
+        function customize() {
+            alert("Customize feature coming soon!");
+        }
+
+        function newSession() {
+            location.reload();
+        }
+
+        function saveSession() {
+            alert("Save feature coming soon!");
+        }
+
+        function aboutUs() {
+            alert("This is Recitation Roulette, an AI-powered recitation tool.");
+        }
+    </script>
+
+    <script src="static/script/script.js"></script>
+</body>
+</html>

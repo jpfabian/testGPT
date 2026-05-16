@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recitation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style/V3.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="/static/style/slider.css">
+    <audio id="spinAudio" src="/static/music/spin.mp3"></audio>
+    <audio id="modalAudio" src="/static/music/modal surprise.mp3"></audio>
+    <audio id="bgMusic" src="/static/music/background.mp3" loop></audio>
+</head>
+<body>  
+    <!-- Navigation Bar -->
+    <div class="navbar">
+        <a href="#new" id="newBtn"><span class="material-symbols-outlined">add_circle</span> New</a>
+        <a href="#save" id="saveBtn"><span class="material-symbols-outlined">save</span> Save</a>
+        <a href="#about-us" id="openAbout"><span class="material-symbols-outlined">info</span> About Us</a>        
+        <a href="#customize" id="openCustomize"><span class="material-symbols-outlined">settings</span> Customize</a>
+    </div>
+
+    <!-- About Us Modal -->
+    <div id="aboutModal" class="modal3">
+        <div class="modal3-content">
+            <span class="close-about-btn3">&times;</span>
+            <h2>About AI Recite</h2>
+            <p>
+                <strong>AI Recite</strong> is a smart recitation system designed to enhance classroom engagement. It randomly selects students using a spinning wheel and generates questions from uploaded lesson files using artificial intelligence. Teachers can input topics and names , and students can respond via typing. AI Recite evaluates responses and provides instant feedback, helping students learn in a fun, interactive, and personalized way.
+            </p>
+        </div>
+    </div>
+
+    <!-- Customize Modal -->
+    <div class="modal2" id="customizeModal">
+        <div class="modal2-content">
+        <h2>🎛️ Customize Settings</h2>
+    
+        <div class="setting">
+            <label for="volume">
+            <span class="material-symbols-outlined">volume_up</span> Volume:
+            <span class="value" id="volumeValue">50</span>%
+            </label>
+            <input type="range" id="volume" min="0" max="100" value="50">
+        </div>
+    
+        <div class="setting">
+            <label for="spinTime">
+            <span class="material-symbols-outlined">timer</span> Spin Time:
+            <span class="value" id="spinValue">5</span>s
+            </label>
+            <input type="range" id="spinTime" min="1" max="60" value="5">
+        </div>
+    
+        <div class="setting">
+            <label for="maxNames">
+            <span class="material-symbols-outlined">groups</span> Max Names:
+            <span class="value" id="maxValue">300</span>
+            </label>
+            <input type="range" id="maxNames" min="1" max="1000" value="300">
+        </div>
+    
+        <div class="modal-buttons">
+            <button class="close-customize-btn">Cancel</button>
+            <button class="save-customize-btn">Save</button>
+        </div>
+        </div>
+    </div>
+    <div class="all-container">
+        <div class="carousel">
+            <span class="carousel-header">
+                <div class="carousel-title">
+                    <span class="material-symbols-outlined">switch_account</span>
+                    <span>Names Carousel</span>
+                </div>
+                <span class="carousel-desc">Click the spin button to randomly choose name. The carousel must have 4 names to work properly.</span>
+            </span>
+            <div class="swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="card empty">
+                            <span class="first">Empty Name</span>                       
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="list-tools">
+                <div class="pair">
+                    <input type="checkbox" id = "autoselect" >
+                    <label for="autoselect">Auto Select</label>
+                </div>
+                
+                
+                <button class="stop-btn">Spin</button>
+            </div>
+        </div>
+        <div class="question-container">
+            <div class="list-header">
+                <span class="list-title">
+                    <span class="material-symbols-outlined">signature</span>
+                    <span>Name List</span>
+                </span>
+                <span class="list-description">Enter the names here. Every line is considered as single entry.</span>
+            </div>
+            <div class="names-container">
+                <textarea id="names-txt" placeholder="Insert names here... (eg. Alberto M. Gulapa)"></textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="resultModal">
+        <div class="modal-content">
+            <h2>Good Luck, <span id="finalSlide">??</span>!</h2>
+            
+            <div class = "pairs">
+                <span id="question-type" class="question-type"></span>
+                <label for="answer" id = "question">Question</label>
+                <span id="options-container"></span>
+                <input type="text" id = "answer" placeholder="Enter your answer here...">
+            </div>
+            <span id = "feedback"></span>
+            <span id="timer">⏳ 30s</span>
+            <div style="display: flex; flex-direction: row;justify-content: space-between;width: 100%;">
+                <button class="close-btn">Close</button>
+                <button class="remove-btn" style="display: none;">Remove</button>
+                <button class="submit-btn">Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <div id = "particles-js">
+
+    </div>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const bgMusic = document.getElementById("bgMusic");
+            document.body.addEventListener("click", () => {
+                bgMusic.volume = parseInt(localStorage.getItem("volume") || "30") / 100;
+                bgMusic.play().catch(err => console.warn("Background music blocked:", err));
+            }, { once: true });
+        });
+        function resumeBackgroundMusic() {
+            const bg = document.getElementById("bgMusic");
+            bg.volume = parseInt(localStorage.getItem("volume") || "30") / 100;
+            bg.play().catch(err => console.warn("Resume music blocked:", err));
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        const wrapper = document.getElementsByClassName("swiper-wrapper")[0];
+        const autoselect = document.getElementById("autoselect");
+        const removename = document.getElementById("removename");
+        var savedNames = [];
+        autoselect.addEventListener("input", ()=>{
+            console.log(autoselect.checked);
+        })
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 80 },
+                "size": { "value": 3 },
+                "move": { "speed": 2 }
+            }
+        });
+        let currentSpeed = 1000;
+        let slowingDown = false;
+
+        const stopBTN = document.getElementsByClassName("stop-btn")[0];
+        const audio = document.getElementById("spinAudio");
+
+        const swiper = new Swiper('.swiper', {
+        loop: true,
+        centeredSlides: true,
+        slidesPerView: 3,
+        spaceBetween: 10,
+        autoplay: {
+            delay: 0,
+            disableOnInteraction: false,
+        },
+        speed: currentSpeed,
+        allowTouchMove: false
+        });
+
+        function speedUp() {
+            console.log("Starting Spin Sound");
+            stopBTN.innerHTML = "Stop";
+
+            if (wrapper.children.length <= 3) {
+                alert("Not enough names.");
+                return;
+            }
+
+            document.getElementById("bgMusic").pause();
+
+            const audio = document.getElementById("spinAudio");
+            audio.loop = true;
+            audio.pause();
+            audio.currentTime = 0;
+            audio.volume = parseInt(localStorage.getItem("volume") || "50") / 100;
+            audio.play().catch(err => console.warn("Sound play blocked:", err));
+
+            swiper.params.speed = 60;
+            currentSpeed = 60;
+            swiper.update();
+            speeding = true;
+            slowingDown = false;
+
+            audio.playbackRate = 1;
+
+            if (autoselect.checked) {
+                const spinDuration = parseInt(localStorage.getItem("spinTime") || "5");
+                const easeDownDuration = 2500; // 2.5 seconds
+                const spinUpDuration = Math.max(spinDuration * 1000 - easeDownDuration, 0);
+                console.log(`Spinning for ${spinUpDuration / 1000}s before easing down...`);
+                setTimeout(easeDownSpeed, spinUpDuration);
+            }
+        }
+
+        function easeDownSpeed() {
+            console.log("Slowing Down Carousel");
+            if (slowingDown) return;
+            slowingDown = true;
+
+            let interval = setInterval(() => {
+                if (currentSpeed >= 4000) {
+                    clearInterval(interval);
+                    swiper.autoplay.stop();
+                    showResultModal();
+                    stopBTN.innerHTML = "Spin";
+
+                    const audio = document.getElementById("spinAudio");
+                    audio.pause();
+                    audio.currentTime = 0;
+                    console.log("Spin Sound Stopped");
+                    return;
+                }
+
+                currentSpeed += 100;
+                swiper.params.speed = currentSpeed;
+                swiper.update();
+
+                let playbackRate = 60 / currentSpeed * 1.5;
+                const audio = document.getElementById("spinAudio");
+                audio.playbackRate = Math.min(playbackRate, 3);
+            }, 500);
+        }
+
+        var speeding = false;
+        var slideIndexs = -1;
+
+        function showResultModal() {
+            document.getElementById("bgMusic").pause();
+
+            const modalSound = document.getElementById("modalAudio");
+            modalSound.pause();
+            modalSound.currentTime = 0;
+            modalSound.volume = parseInt(localStorage.getItem("volume") || "50") / 100;
+            modalSound.play().catch(err => console.warn("Modal sound blocked:", err));
+
+            answerContainer.value = "";
+            feedbackContainer.innerHTML = "";
+            document.querySelector(".submit-btn").style.display = "block";
+            document.querySelector(".submit-btn").innerHTML = "Submit";
+
+            let activeSlide = document.querySelector('.swiper-slide-active .first');
+            document.getElementById('finalSlide').textContent = activeSlide.textContent;
+
+            swiper.slides.forEach((slide, index) => {
+                if (slide.classList.contains("swiper-slide-active")) {
+                    slideIndexs = slide.getAttribute('data-swiper-slide-index');
+                }
+            });
+
+            document.getElementById('resultModal').classList.add('show');
+            setTimeout(chooseQuestion, 800);
+            document.querySelector(".remove-btn").style.display = "none";
+        }
+
+        document.querySelector(".stop-btn").addEventListener("click", ()=>{
+            if(speeding) {
+                easeDownSpeed();
+            }
+            else {
+                speedUp();
+            }
+        });
+        document.querySelector(".close-btn").addEventListener("click", () => {
+        speeding = false;
+        slowingDown = false;
+        currentSpeed = 1000;
+        
+        swiper.params.speed = currentSpeed;
+        swiper.autoplay.start();
+        document.querySelector(".remove-btn").style.display = "none";
+        document.getElementById('resultModal').classList.remove('show');
+        answerContainer.value = "";
+        feedbackContainer.innerHTML = "";
+        resumeBackgroundMusic();
+    });
+
+        document.querySelector(".remove-btn").addEventListener("click", () => {
+        if (slideIndexs !== -1) {
+            
+            swiper.removeSlide(slideIndexs);
+            savedNames.splice(slideIndexs, 1);
+            populateTextArea(savedNames);
+            answerContainer.value = "";
+            feedbackContainer.innerHTML = "";
+            swiper.loopDestroy(); 
+            swiper.loopCreate();  
+            swiper.update(); 
+        }
+
+        document.querySelector(".remove-btn").style.display = "none";
+        document.getElementById('resultModal').classList.remove('show');
+
+        speeding = false;
+        slowingDown = false;
+        currentSpeed = 1000;
+        swiper.params.speed = currentSpeed;
+        swiper.autoplay.start();
+        resumeBackgroundMusic();
+    });
+
+
+        var txtarea = document.getElementById("names-txt");
+
+        txtarea.addEventListener("input", () => {
+            let maxLimit = parseInt(localStorage.getItem("maxNames") || "10");
+            let allNames = String(txtarea.value).split("\n").filter(name => name.trim() !== "");
+
+            if (allNames.length > maxLimit) {
+                alert(`Maximum of ${maxLimit} names allowed!`);
+                allNames = allNames.slice(0, maxLimit);
+            }
+
+            savedNames = allNames;
+
+            swiper.removeAllSlides();
+            populateCarousel(allNames);
+        });
+
+
+
+        function populateCarousel(names) {
+            const colors = ["card-blue", "card-yellow", "card-red", "card-green"];
+            for (let index = 0; index < names.length; index++) {
+                const i = names[index];
+                if (i == "") continue;
+                const colorClass = colors[index % colors.length];
+
+                swiper.appendSlide(`
+                    <div class="swiper-slide">
+                        <div class="card ${colorClass}">
+                            <img src="/static/image/user.png" alt="user" class="user-image">
+                            <span class="first">${i}</span>
+                            <span class="second">Student</span>                            
+                        </div>
+                    </div>`);
+                swiper.autoplay.start();
+            }
+        }
+
+        function populateTextArea(names){
+            var value = "";
+            for(const i of names){
+                value += `${i}\n`;
+            }
+            txtarea.value = value;
+        }
+
+        var  questionContainer = document.getElementById("question");
+        var  answerContainer = document.getElementById("answer");
+        var  feedbackContainer = document.getElementById("feedback");
+        var response = {{ data | tojson }};
+
+        function getRandomItem(arr) {
+            const randomIndex = Math.floor(Math.random() * arr.length);
+            return arr[randomIndex];
+        }
+        var countdownTimer;
+        var timeLeft = 30;
+
+        function startTimer() {
+            clearInterval(countdownTimer);
+            timeLeft = 30;
+            document.getElementById("timer").innerHTML = `⏳ ${timeLeft}s`;
+
+            countdownTimer = setInterval(() => {
+                timeLeft--;
+                document.getElementById("timer").innerHTML = `⏳ ${timeLeft}s`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(countdownTimer);
+                    document.querySelector(".remove-btn").style.display = "none";
+                    autoFail();
+                }
+            }, 1000);
+        }
+
+        function autoFail() {
+            document.getElementById("feedback").innerHTML = `<span class="highlight-red">⏳ Time's up! grade: 0%.</span>`;
+            document.querySelector(".remove-btn").style.display = "block";
+            document.querySelector(".submit-btn").style.display = "none";
+        }
+
+                
+        function chooseQuestion() {
+            document.querySelector(".remove-btn").style.display = "none";
+            document.getElementsByClassName("submit-btn")[0].style.display = "block";
+            
+            chosenitem = getRandomItem(response["questions"]);
+            var questionContainer = document.getElementById("question");
+            questionContainer.innerHTML = chosenitem['question'];
+            var questionTypeContainer = document.getElementById("question-type");
+            questionTypeContainer.innerHTML = chosenitem['type'];
+            var optionsContainer = document.getElementById("options-container");
+            optionsContainer.innerHTML = "";
+
+            if (chosenitem['type'] === "Multiple Choice") {
+                for (const key in chosenitem['options']) {
+                    const value = chosenitem['options'][key];
+                    
+                    const optionElement = document.createElement('p');
+                    optionElement.innerText = `${key}: ${value}`;
+                    
+                    optionsContainer.appendChild(optionElement);
+                }
+            }
+            
+            startTimer();
+        }
+
+        async function submitAnswer(question, correct, given) {
+            clearInterval(countdownTimer);
+            var res = await fetch(`/evaluate?question=${question}&correct_answer=${correct}&given_answer=${given}`);
+            var feed = await res.json();
+
+            const responseText = feed["response"];
+            const percentageMatch = responseText.match(/(\d+)%/);
+
+            if (percentageMatch) {
+                const percentage = parseInt(percentageMatch[1]);
+
+                let highlightClass = "highlight-green";
+                if (percentage <= 50) {
+                    highlightClass = "highlight-red";
+                } else if (percentage >= 51 && percentage <= 74) {
+                    highlightClass = "highlight-orange";
+                }
+                const updatedResponse = responseText.replace(
+                    /(\d+%)/,
+                    `<span class="${highlightClass}">$1</span>`
+                );
+                feedbackContainer.innerHTML = updatedResponse;
+            }
+            document.querySelector(".remove-btn").style.display = "block";
+            document.getElementsByClassName("submit-btn")[0].style.display = "none";
+            document.getElementsByClassName("submit-btn")[0].innerHTML = "Submit";
+        }
+
+        document.getElementsByClassName("submit-btn")[0].addEventListener("click", ()=>{
+            if(answerContainer.value == null) return;
+            document.getElementsByClassName("submit-btn")[0].innerHTML = "<span class = 'material-symbols-outlined loading'>refresh</span>"
+            submitAnswer(chosenitem["question"], chosenitem["answer"], answerContainer.value);
+            document.querySelector(".remove-btn").style.display = "none";
+        });
+    </script>
+    <script>
+        const bgMusic = document.getElementById("bgMusic");
+        const spinAudio = document.getElementById("spinAudio");
+        const modalAudio = document.getElementById("modalAudio");
+    
+        document.getElementById('openCustomize').addEventListener('click', function (e) {
+        e.preventDefault();
+        document.getElementById('customizeModal').style.display = 'block';
+        });
+    
+        document.querySelector('.close-customize-btn').addEventListener('click', function () {
+        document.getElementById('customizeModal').style.display = 'none';
+        });
+    
+        document.querySelector('.save-customize-btn').addEventListener('click', function () {
+        const volume = document.getElementById("volume").value;
+        const spinTime = document.getElementById("spinTime").value;
+        const maxNames = document.getElementById("maxNames").value;
+    
+        localStorage.setItem("volume", volume);
+        localStorage.setItem("spinTime", spinTime);
+        localStorage.setItem("maxNames", maxNames);
+    
+        const v = volume / 100;
+        bgMusic.volume = v;
+        spinAudio.volume = v;
+        modalAudio.volume = v;
+    
+        console.log("Saved Settings:", { volume, spinTime, maxNames });
+        document.getElementById('customizeModal').style.display = 'none';
+        });
+    
+        document.getElementById("volume").addEventListener("input", function () {
+        const val = this.value;
+        document.getElementById("volumeValue").textContent = val;
+    
+        const v = val / 100;
+        bgMusic.volume = v;
+        spinAudio.volume = v;
+        modalAudio.volume = v;
+        });
+    
+        document.getElementById("spinTime").addEventListener("input", function () {
+        document.getElementById("spinValue").textContent = this.value;
+        });
+    
+        document.getElementById("maxNames").addEventListener("input", function () {
+        document.getElementById("maxValue").textContent = this.value;
+        });
+    
+        window.addEventListener("load", function () {
+        const savedVolume = localStorage.getItem("volume") || 50;
+        const savedSpin = localStorage.getItem("spinTime") || 5;
+        const savedMax = localStorage.getItem("maxNames") || 10;
+    
+        document.getElementById("volume").value = savedVolume;
+        document.getElementById("volumeValue").textContent = savedVolume;
+    
+        document.getElementById("spinTime").value = savedSpin;
+        document.getElementById("spinValue").textContent = savedSpin;
+    
+        document.getElementById("maxNames").value = savedMax;
+        document.getElementById("maxValue").textContent = savedMax;
+    
+        const v = savedVolume / 100;
+        bgMusic.volume = v;
+        spinAudio.volume = v;
+        modalAudio.volume = v;
+        });
+  </script>
+
+    <script>
+        const aboutModal = document.getElementById("aboutModal");
+        const openAbout = document.getElementById("openAbout");
+        const closeAboutBtn = document.querySelector(".close-about-btn3");
+
+        openAbout.addEventListener("click", function (e) {
+            e.preventDefault();
+            aboutModal.style.display = "block";
+        });
+
+        closeAboutBtn.addEventListener("click", function () {
+            aboutModal.style.display = "none";
+        });
+
+        window.addEventListener("click", function (e) {
+            if (e.target === aboutModal) {
+                aboutModal.style.display = "none";
+            }
+        });
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const txtarea = document.getElementById("names-txt");
+            const newBtn = document.getElementById("newBtn");
+            const saveBtn = document.getElementById("saveBtn");
+
+            newBtn.addEventListener("click", function (e) {
+                e.preventDefault();
+                txtarea.value = "";
+                savedNames = [];
+                localStorage.removeItem("savedNames");
+                swiper.removeAllSlides();
+                swiper.loopDestroy(); 
+                swiper.loopCreate();  
+                swiper.update();
+            });
+
+            saveBtn.addEventListener("click", function (e) {
+                e.preventDefault();
+                const namesText = txtarea.value.trim();
+
+                if (namesText === "") {
+                    alert("Walang names na mase-save!");
+                    return;
+                }
+
+                const blob = new Blob([namesText], { type: "text/plain" });
+                const url = URL.createObjectURL(blob);
+
+                const link = document.createElement("a");
+                link.href = url;
+                link.download = "names.txt";
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                URL.revokeObjectURL(url);
+            });
+        });
+    </script>
+</body>
+</html>

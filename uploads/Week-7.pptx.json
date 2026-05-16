@@ -1,0 +1,46 @@
+{
+    "questions": [
+        {
+            "type": "Identification",
+            "question": "Component",
+            "answer": "Knowledge"
+        },
+        {
+            "type": "True/False",
+            "question": "The intelligence cycle includes planning, collection, processing, analysis, dissemination, and evaluation.",
+            "answer": "True"
+        },
+        {
+            "type": "Multiple Choice",
+            "question": "Which component is responsible for reasoning in an intelligent system?",
+            "options": {
+                "A": "Knowledge base",
+                "B": "Inference engine",
+                "C": "User interface",
+                "D": "Data acquisition"
+            },
+            "answer": "B"
+        },
+        {
+            "type": "Identification",
+            "question": "Environment",
+            "answer": "Runtime"
+        },
+        {
+            "type": "True/False",
+            "question": "Security measures are not necessary within the runtime environment.",
+            "answer": "False"
+        },
+        {
+            "type": "Multiple Choice",
+            "question": "What is a key activity during the planning phase of the intelligence cycle?",
+            "options": {
+                "A": "Disseminating reports",
+                "B": "Interpreting data",
+                "C": "Gathering information",
+                "D": "Allocating resources"
+            },
+            "answer": "D"
+        }
+    ]
+}

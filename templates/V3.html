@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style/V3.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIRecite</title>
+
+</head>
+<body>
+    <div id = "particles-js">
+
+    </div>
+    <div  class="header">
+        <div class="info">
+            <span class="header-opening">
+                AI Recite
+            </span>
+            <span class = "header-slogan">"Upload, Learn, Perfect!"</span>
+        </div>
+        <form action = "/upload" onsubmit="event.preventDefault(); processFile();" enctype="multipart/form-data" method="post" id = "ppt-form">
+            <input type="file" accept=".pptx, .ppt" name="file" id = "fileInput" required>
+            <input type="submit">
+        </form>
+    </div>
+
+    <div class="processing-container" id = "loading">
+        <span class="material-symbols-outlined process-icon">settings</span>
+        <span class="process-info">Processing...</span>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        //onsubmit="event.preventDefault(); processFile();"
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 80 },
+                "size": { "value": 3 },
+                "move": { "speed": 2 }
+            }
+        });
+
+        function processFile() {
+            console.log("upload");
+            const fileInput = document.getElementById("fileInput");
+            if (fileInput.files.length === 0) {
+                alert("Please select a file!");
+                return;
+            }
+            
+            document.getElementById("loading").style.display = "flex";
+            document.getElementById("ppt-form").submit();
+            return true;
+        }
+    </script>
+</body>
+</html>

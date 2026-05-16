@@ -1,0 +1,26 @@
+{
+    "Identification": [
+        {
+            "question": "What is the primary goal of effective intelligence creation?",
+            "answer": "Accuracy"
+        }
+    ],
+    "TrueFalse": [
+        {
+            "question": "The intelligence creation process is a linear and non-iterative process.",
+            "answer": "False"
+        }
+    ],
+    "MultipleChoice": [
+        {
+            "question": "Which phase involves gathering data as users interact with the system?",
+            "choices": {
+                "A": "Building a Simple Baseline",
+                "B": "Defining Success",
+                "C": "Getting Data",
+                "D": "Understanding the Problem and Environment"
+            },
+            "answer": "C"
+        }
+    ]
+}
